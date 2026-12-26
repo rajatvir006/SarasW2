@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "schemaVersion": "1.0",
+    "importType": "LEX",
+    "importFormat": "JSON"
+  },
+  "resource": {
+    "name": "BAFeedbackAssistant",
+    "identifier": "BAFEEDBACK1",
+    "version": "DRAFT",
+    "dataPrivacy": { "childDirected": false },
+    "idleSessionTTLInSeconds": 300,
+    "voiceId": "Joanna",
+    "botLocales": [
+      {
+        "localeId": "en_US",
+        "nluConfidenceThreshold": 0.4,
+        "intents": [
+          {
+            "name": "GetSentimentTrend",
+            "sampleUtterances": [
+              { "utterance": "What is the sentiment trend" },
+              { "utterance": "How are customers feeling" },
+              { "utterance": "Show me sentiment for {Route}" },
+              { "utterance": "What's the overall sentiment" }
+            ],
+            "slots": [
+              {
+                "name": "Route",
+                "slotTypeName": "AMAZON.City",
+                "valueElicitationSetting": {
+                  "slotConstraint": "Optional",
+                  "promptSpecification": {
+                    "messageGroups": [
+                      { "message": { "plainTextMessage": { "value": "Which route are you asking about?" } } }
+                    ],
+                    "maxRetries": 1
+                  }
+                }
+              }
+            ],
+            "fulfillmentCodeHook": { "enabled": true }
+          },
+          {
+            "name": "GetCSATScore",
+            "sampleUtterances": [
+              { "utterance": "What is the CSAT score" },
+              { "utterance": "How satisfied are customers" },
+              { "utterance": "Show me the satisfaction score for {Route}" }
+            ],
+            "slots": [
+              {
+                "name": "Route",
+                "slotTypeName": "AMAZON.City",
+                "valueElicitationSetting": {
+                  "slotConstraint": "Optional",
+                  "promptSpecification": {
+                    "messageGroups": [
+                      { "message": { "plainTextMessage": { "value": "Which route?" } } }
+                    ],
+                    "maxRetries": 1
+                  }
+                }
+              }
+            ],
+            "fulfillmentCodeHook": { "enabled": true }
+          },
+          {
+            "name": "GetTopIssues",
+            "sampleUtterances": [
+              { "utterance": "What are the top complaints" },
+              { "utterance": "What issues are customers reporting" },
+              { "utterance": "What are the recurring problems" },
+              { "utterance": "Show me the top topics" }
+            ],
+            "fulfillmentCodeHook": { "enabled": true }
+          },
+          {
+            "name": "GetRecommendations",
+            "sampleUtterances": [
+              { "utterance": "What should we improve" },
+              { "utterance": "Give me recommendations" },
+              { "utterance": "What actions should we take" }
+            ],
+            "fulfillmentCodeHook": { "enabled": true }
+          },
+          {
+            "name": "FallbackIntent",
+            "parentIntentSignature": "AMAZON.FallbackIntent"
+          }
+        ]
+      }
+    ]
+  }
+}

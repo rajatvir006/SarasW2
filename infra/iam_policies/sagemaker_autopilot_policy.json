@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TrainingData",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:ListBucket"],
+      "Resource": [
+        "arn:aws:s3:::BUCKET_NAME",
+        "arn:aws:s3:::BUCKET_NAME/processed/*",
+        "arn:aws:s3:::BUCKET_NAME/models/*"
+      ]
+    },
+    {
+      "Sid": "AutopilotAndBatchTransform",
+      "Effect": "Allow",
+      "Action": [
+        "sagemaker:CreateAutoMLJob",
+        "sagemaker:DescribeAutoMLJob",
+        "sagemaker:StopAutoMLJob",
+        "sagemaker:CreateTransformJob",
+        "sagemaker:DescribeTransformJob",
+        "sagemaker:CreateModel",
+        "sagemaker:DeleteModel",
+        "sagemaker:ListCandidatesForAutoMLJob"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NoEndpointCreation",
+      "Effect": "Deny",
+      "Action": ["sagemaker:CreateEndpoint", "sagemaker:CreateEndpointConfig"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Logging",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:*:*:*"
+    }
+  ]
+}

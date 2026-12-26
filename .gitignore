@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment & secrets
+.env
+*.pem
+*.key
+
+# Build & packaging artifacts
+*.zip
+
+# Report drafts / generated docs
+SARAS_BA_Project_Report.md
+SARAS_BA_Project_Report.docx
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
